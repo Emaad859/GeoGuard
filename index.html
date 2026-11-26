@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Geo Guard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- ACTIVATION -->
+  <section class="screen" data-route="activate">
+    <div class="splash">
+      <div class="splash-badge">GG</div>
+      <h1>Geo Guard</h1>
+      <p class="muted" data-i18n="app.subtitle">Tourist road-safety and awareness companion for rental vehicles in Cape Town.</p>
+      <div class="card hero-card" style="margin-top:28px;">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow" data-i18n="activation.eyebrow">Rental activation</div>
+            <h2 data-i18n="activation.heading">Scan to start your session</h2>
+          </div>
+        </div>
+        <p class="muted small" data-i18n="activation.desc">Ask your rental desk for the Geo Guard QR code, or use the sample activation below.</p>
+        <button class="btn-primary full" id="btn-scan" data-i18n="activation.scanBtn">Scan QR Code</button>
+      </div>
+      <p class="fineprint" data-i18n="activation.fineprint">Geo Guard complements existing navigation, emergency and road-management services. It does not predict crime, guarantee a safe route, or replace emergency services.</p>
+    </div>
+  </section>
+
+  <!-- CONSENT -->
+  <section class="screen" data-route="consent" hidden>
+    <div class="splash">
+      <div class="eyebrow" data-i18n="consent.eyebrow">Before we start</div>
+      <h1 style="font-size:24px;" data-i18n="consent.heading">Privacy &amp; location notice</h1>
+      <div class="card" style="text-align:left; margin-top:20px;">
+        <p class="small" data-i18n="consent.desc">Geo Guard uses your phone's location, with your permission, to show your position, provide route awareness and trigger proportionate alerts near verified risk areas.</p>
+        <ul class="bullet-list">
+          <li data-i18n="consent.bullet1">Location is used only for this rental session's safety features.</li>
+          <li data-i18n="consent.bullet2">Tracking stops when you close your session.</li>
+          <li data-i18n="consent.bullet3">Data handling follows the Protection of Personal Information Act (POPIA).</li>
+          <li data-i18n="consent.bullet4">You can change permissions anytime in Settings.</li>
+        </ul>
+      </div>
+      <button class="btn-primary full" id="btn-consent" style="margin-top:20px;" data-i18n="consent.btn">I understand, activate session</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" data-route="home" hidden>
+    <div class="topbar">
+      <div class="spacer"></div>
+      <div class="topbar-title faded" id="home-title" data-i18n="home.title">My Rental</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content">
+
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <h2 id="veh-name">Toyota Corolla Cross</h2>
+          </div>
+          <div class="pill-badge" id="session-eta-badge">28 m</div>
+        </div>
+        <div class="muted small" data-i18n="home.activeSession">Active rental session</div>
+        <div class="pill-row">
+          <span class="pill" id="veh-rate"></span>
+          <span class="pill" id="veh-seats"></span>
+          <span class="pill" id="veh-trans"></span>
+          <span class="pill" id="veh-fuel"></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-icon" data-lucide="map-pin"></div>
+          <div class="stat-caption" data-i18n="home.statDistance">Distance left</div>
+          <div class="stat-value" id="stat-distance">22.4 km</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon" data-lucide="triangle-alert"></div>
+          <div class="stat-caption" data-i18n="home.statZones">Risk zones ahead</div>
+          <div class="stat-value" id="stat-zones">2</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon" data-lucide="life-buoy"></div>
+          <div class="stat-caption" data-i18n="home.statHelp">Nearest help</div>
+          <div class="stat-value">1.8 km</div>
+        </div>
+      </div>
+
+      <div class="feature-banner">
+        <div class="feature-pill full" data-i18n="home.feature1">Verified Road-Risk Data</div>
+        <div class="feature-pill full" data-i18n="home.feature2">24/7 Emergency Access</div>
+        <div class="feature-pill-row">
+          <div class="feature-pill" data-i18n="home.feature3">Smart Location Alerts</div>
+          <div class="feature-pill" data-i18n="home.feature4">Trusted Contact Sharing</div>
+        </div>
+        <div class="feature-pill full" data-i18n="home.feature5">Offline-Ready Essentials</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-row" data-nav="map">
+          <div class="nav-icon" data-lucide="map"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.mapTitle">Journey Map</div>
+            <div class="nav-sub" data-i18n="nav.mapSub">Route, GPS position and road-risk overlays</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+        <div class="nav-row" data-nav="risk">
+          <div class="nav-icon" data-lucide="file-text"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.riskTitle">Road Risk Intelligence</div>
+            <div class="nav-sub" data-i18n="nav.riskSub">Sourced historical incident statistics</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-row" data-nav="emergency">
+          <div class="nav-icon" data-lucide="phone-call"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.emergencyTitle">Emergency Assistance</div>
+            <div class="nav-sub" data-i18n="nav.emergencySub">Breakdown, collision or security contacts</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+        <div class="nav-row" data-nav="locations">
+          <div class="nav-icon" data-lucide="hospital"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.locationsTitle">Useful Locations</div>
+            <div class="nav-sub" data-i18n="nav.locationsSub">Hospitals, police, fuel and rental branches</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+        <div class="nav-row" data-nav="trusted">
+          <div class="nav-icon" data-lucide="users"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.trustedTitle">Trusted Contact</div>
+            <div class="nav-sub" data-i18n="nav.trustedSub">Share your journey with someone you trust</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-row" data-nav="settings">
+          <div class="nav-icon" data-lucide="settings"></div>
+          <div class="nav-text">
+            <div class="nav-title" data-i18n="nav.settingsTitle">Settings</div>
+            <div class="nav-sub" data-i18n="nav.settingsSub">Language, privacy, permissions, notifications</div>
+          </div>
+          <div class="nav-chevron" data-lucide="chevron-right"></div>
+        </div>
+      </div>
+
+      <div class="callout" data-i18n="home.callout">Geo Guard is an awareness aid. It will not predict crime, guarantee a safe route, or replace emergency services.</div>
+
+    </div>
+    <div class="bottom-bar">
+      <div class="bottom-left">
+        <div class="bottom-caption" data-i18n="home.sessionLabel">Session</div>
+        <div class="bottom-value" id="bottom-session-time" data-i18n="home.sessionActive">Active · 2h 15m left</div>
+      </div>
+      <button class="btn-pill-dark" data-nav="emergency" data-i18n="home.emergencyBtn">Emergency</button>
+    </div>
+    <div class="home-indicator"></div>
+  </section>
+
+  <!-- JOURNEY MAP -->
+  <section class="screen" data-route="map" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="map.title">Journey Map</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="map-wrap">
+      <div id="map-canvas"></div>
+      <div class="map-key-warning card" id="map-key-warning" hidden>
+        <strong data-i18n="map.keyWarningTitle">Google Maps couldn't load</strong>
+        <p class="small muted" data-i18n="map.keyWarningDesc">Check that the key in js/config.js has the Maps JavaScript API enabled and unrestricted for this origin.</p>
+      </div>
+
+      <div class="recenter-btn" id="recenter-btn" data-lucide="locate"></div>
+    </div>
+    <div class="sheet" id="zone-sheet" hidden>
+      <div class="sheet-handle"></div>
+      <div id="zone-sheet-content"></div>
+    </div>
+  </section>
+
+  <!-- RISK INTELLIGENCE -->
+  <section class="screen" data-route="risk" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="risk.title">Road Risk Intelligence</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content" id="risk-list"></div>
+  </section>
+
+  <!-- EMERGENCY -->
+  <section class="screen" data-route="emergency" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="emergency.title">Emergency Assistance</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content">
+      <div class="callout warn" data-i18n="emergency.calloutWarn">Call emergency services directly for any life- or property-threatening situation. Do not wait to finish using this app.</div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="eyebrow" style="margin-bottom:2px;" data-i18n="emergency.yourLocation">Your location</div>
+        <div id="emergency-location" class="small">N2 Eastbound, approaching Jakes Gerwel Drive interchange</div>
+      </div>
+
+      <div class="eyebrow" style="margin-top:20px; margin-bottom:10px;" data-i18n="emergency.whatIsEmergency">What is the emergency?</div>
+      <div class="emergency-grid">
+        <div class="emergency-circle-btn" data-issue="collision">
+          <div class="circle-icon red" data-lucide="car-front"></div>
+          <span data-i18n="issue.collision.title">Collision</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="medical">
+          <div class="circle-icon rose" data-lucide="heart-pulse"></div>
+          <span data-i18n="issue.medical.title">Medical</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="security">
+          <div class="circle-icon navy" data-lucide="shield-alert"></div>
+          <span data-i18n="issue.security.title">Security threat</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="theft">
+          <div class="circle-icon maroon" data-lucide="shield-off"></div>
+          <span data-i18n="issue.theft.title">Theft / Robbery</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="breakdown">
+          <div class="circle-icon amber" data-lucide="wrench"></div>
+          <span data-i18n="issue.breakdown.title">Breakdown</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="flattire">
+          <div class="circle-icon amber" data-lucide="disc"></div>
+          <span data-i18n="issue.flattire.title">Flat Tire</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="obstruction">
+          <div class="circle-icon green" data-lucide="cone"></div>
+          <span data-i18n="issue.obstruction.title">Road Obstruction</span>
+        </div>
+        <div class="emergency-circle-btn" data-issue="wildlife">
+          <div class="circle-icon brown" data-lucide="paw-print"></div>
+          <span data-i18n="issue.wildlife.title">Wildlife on Road</span>
+        </div>
+      </div>
+
+      <div id="recommended-action" hidden></div>
+
+      <div class="eyebrow" style="margin-top:22px;" data-i18n="emergency.allContacts">All contacts</div>
+      <div id="contact-list"></div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="screen" data-route="locations" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="locations.title">Useful Locations</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content">
+      <div id="locations-status" class="callout small" hidden></div>
+      <div id="locations-list"></div>
+    </div>
+  </section>
+
+  <!-- TRUSTED CONTACT -->
+  <section class="screen" data-route="trusted" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="trusted.title">Trusted Contact</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content">
+      <div class="card">
+        <div class="toggle-row">
+          <div>
+            <div class="nav-title" data-i18n="trusted.shareTitle">Share my journey</div>
+            <div class="nav-sub" data-i18n="trusted.shareSub">Off by default. You control when sharing starts and stops.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="share-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <div class="eyebrow" data-i18n="trusted.contactName">Contact name</div>
+        <input class="text-input" id="contact-name" placeholder="e.g. Jordan Smith" data-i18n-placeholder="trusted.contactNamePlaceholder">
+        <div class="eyebrow" style="margin-top:14px;" data-i18n="trusted.contactPhone">Contact phone</div>
+        <input class="text-input" id="contact-phone" placeholder="e.g. +27 82 000 0000" data-i18n-placeholder="trusted.contactPhonePlaceholder">
+        <button class="btn-primary full" style="margin-top:18px;" id="btn-share" data-i18n="trusted.generateBtn">Generate share link</button>
+        <div id="share-result" class="small muted" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" data-route="settings" hidden>
+    <div class="topbar">
+      <div class="back-btn" data-back="home" data-lucide="chevron-left"></div>
+      <div class="topbar-title" data-i18n="settings.title">Settings</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content">
+      <div class="nav-group">
+        <div class="toggle-row"><div class="nav-title" data-i18n="settings.locationPermission">Location permission</div><label class="switch"><input type="checkbox" id="toggle-location" checked><span class="slider"></span></label></div>
+        <div class="toggle-row"><div class="nav-title" data-i18n="settings.locationAlerts">Location-based alerts</div><label class="switch"><input type="checkbox" id="toggle-alerts" checked><span class="slider"></span></label></div>
+        <div class="toggle-row"><div class="nav-title" data-i18n="settings.notifications">Notifications</div><label class="switch"><input type="checkbox" id="toggle-notifs" checked><span class="slider"></span></label></div>
+      </div>
+      <div class="eyebrow" style="margin-top:20px;" data-i18n="settings.language">Language</div>
+      <div class="card small lang-select-card">
+        <select id="language-select" class="lang-select">
+          <option value="en">English</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="fr">Français (French)</option>
+          <option value="nl">Nederlands (Dutch)</option>
+          <option value="pt">Português (Portuguese)</option>
+          <option value="es">Español (Spanish)</option>
+        </select>
+      </div>
+      <p class="small muted" style="margin:6px 4px 0;" data-i18n="settings.languageNote">Screen labels and safety instructions are shown in your selected language. Specific road names and incident sources remain in English.</p>
+
+      <div class="callout" style="margin-top:16px;" data-i18n="settings.lawNotice">Geo Guard's location tracking and monitoring features are designed to comply with South African law, including the Protection of Personal Information Act (POPIA). Location data is collected only with consent, used solely for this rental session's safety features, and is not retained beyond lawful, disclosed periods.</div>
+
+      <div class="eyebrow" style="margin-top:20px;" data-i18n="settings.endSession">End session</div>
+      <button class="btn-secondary full" id="btn-end-session" data-i18n="settings.closeSessionBtn">Close rental session</button>
+      <div class="callout" style="margin-top:20px;" data-i18n="settings.closeSessionNote">Closing your session stops rental-linked location tracking, subject to lawful disclosed retention under POPIA.</div>
+      <div class="eyebrow" style="margin-top:20px;" data-i18n="settings.dataSources">Data sources</div>
+      <div class="card small" data-i18n="settings.dataSourcesText">
+        City of Cape Town (PECC, media statements) · SANRAL · Daily Maverick · Western Cape Government.
+        Statistics shown are historical and reproduced with their original scope and limitations.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
